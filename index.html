@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="SPYRA AI - your personal assistant">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>SPYRA AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div><div class="brand">SPYRA <span>AI</span></div><div class="tagline">YOUR PERSONAL AI SPACE</div></div>
+      <button id="installBtn" class="install-btn" hidden>Install</button>
+    </header>
+
+    <main>
+      <section class="welcome" id="welcome">
+        <div class="orb">✧</div>
+        <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+        <h1>Hey there.<br><span>How can I help?</span></h1>
+        <p class="sub">Ask anything, share a photo, or use your voice.</p>
+        <div class="chips">
+          <button class="chip" data-prompt="Mujhe aaj ka din plan karne mein help karo.">✦ Plan my day</button>
+          <button class="chip" data-prompt="Mujhe kuch naya sikhao.">✧ Teach me something</button>
+          <button class="chip" data-prompt="Mere liye ek creative idea do.">♡ Give me an idea</button>
+        </div>
+      </section>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+    </main>
+
+    <div class="composer-wrap">
+      <div id="photoPreview" class="photo-preview" hidden>
+        <img id="previewImg" alt="Selected photo">
+        <button id="removePhoto" aria-label="Remove photo">×</button>
+      </div>
+      <div class="composer">
+        <button class="tool-btn" id="photoBtn" title="Add photo" aria-label="Add photo">＋</button>
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <textarea id="messageInput" rows="1" placeholder="Message SPYRA..." aria-label="Message"></textarea>
+        <button class="tool-btn mic" id="micBtn" title="Voice input" aria-label="Voice input">🎙</button>
+        <button class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+      </div>
+      <p class="disclaimer">Prototype mode · AI connection will be added separately</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
