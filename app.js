@@ -23,11 +23,34 @@ function addMessage(role, text, imageUrl) {
   node.scrollIntoView({behavior:'smooth',block:'end'});
 }
 
-function replyPrototype(text, hasPhoto) {
-  const answer = hasPhoto
-    ? 'Photo mil gayi! 😊 Abhi SPYRA AI prototype mode mein hai, isliye photo ko analyse nahi kar sakta. AI connection add karne ke baad main photo samajh kar jawab de paunga.'
-    : `Tumne poocha: “${text}”\n\nMain SPYRA AI ka prototype hoon. Abhi chat screen, voice input aur photo selection ka demo kaam karta hai. Asli AI jawab ke liye baad mein secure AI service connect karni hogi.`;
-  setTimeout(() => addMessage('assistant', answer), 350);
+async function replyPrototype(text, hasPhoto) {
+  if (hasPhoto) {
+    addMessage('assistant', 'Abhi photo analysis connect nahi hua hai. Filhaal text mein sawaal poochho 😊');
+    return;
+  }
+
+  addMessage('assistant', 'SPYRA AI soch raha hai...');
+
+  try {
+    const response = await fetch('https://spyra-ai-brain.swapnilparteki9.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ message: text })
+    });
+
+    const data = await response.json();
+
+    const messages = document.querySelectorAll('.message.assistant');
+    messages[messages.length - 1].remove();
+
+    if (!response.ok) throw new Error(data.error || 'AI connection failed');
+
+    addMessage('assistant', data.reply || 'Koi jawab nahi mila.');
+  } catch (error) {
+    const messages = document.querySelectorAll('.message.assistant');
+    messages[messages.length - 1].remove();
+    addMessage('assistant', 'Connection mein problem hai. Thodi der baad try karo.');
+  }
 }
 
 function sendMessage(prefill) {
